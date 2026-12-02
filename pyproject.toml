@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "booking-autopilot"
+version = "0.1.0"
+description = "Bring-your-own-keys appointment automation CLI: availability rules, slot finding, holds and bookings, reminders, waitlist fill, and an audited outbox."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Protector47" }]
+keywords = ["booking", "appointments", "automation", "calendar", "scheduling", "cli", "reminders"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+  "Topic :: Office/Business :: Scheduling",
+]
+dependencies = [
+  "PyYAML>=6.0",
+  "requests>=2.28",
+  "tzdata; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+gcal = ["google-auth-oauthlib>=1.0"]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/Protector47/booking-autopilot"
+Source = "https://github.com/Protector47/booking-autopilot"
+Issues = "https://github.com/Protector47/booking-autopilot/issues"
+
+[project.scripts]
+booking-autopilot = "booking_autopilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

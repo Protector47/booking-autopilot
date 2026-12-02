@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+  <title id="title">booking-autopilot banner</title>
+  <desc id="desc">Availability rules, slot finding, reminders, and waitlist fill on your own calendar and keys.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#042f2e"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <g opacity="0.08" stroke="#f8fafc" stroke-width="1">
+    <path d="M0 64 H1280 M0 128 H1280 M0 192 H1280 M0 256 H1280"/>
+    <path d="M640 0 V320 M800 0 V320 M960 0 V320 M1120 0 V320"/>
+  </g>
+  <g transform="translate(64 64) scale(0.75)">
+    <rect x="8" y="8" width="240" height="240" rx="52" fill="#031f1e" stroke="#2dd4bf" stroke-width="3"/>
+    <rect x="40" y="62" width="132" height="128" rx="16" fill="#f8fafc"/>
+    <rect x="40" y="62" width="132" height="32" rx="16" fill="url(#accent)"/>
+    <rect x="40" y="80" width="132" height="14" fill="#2dd4bf"/>
+    <g fill="#cbd5e1">
+      <rect x="56" y="108" width="20" height="14" rx="3"/>
+      <rect x="84" y="108" width="20" height="14" rx="3"/>
+      <rect x="112" y="108" width="20" height="14" rx="3"/>
+      <rect x="140" y="108" width="20" height="14" rx="3"/>
+      <rect x="56" y="132" width="20" height="14" rx="3"/>
+      <rect x="112" y="132" width="20" height="14" rx="3"/>
+      <rect x="56" y="156" width="20" height="14" rx="3"/>
+      <rect x="84" y="156" width="20" height="14" rx="3"/>
+    </g>
+    <rect x="84" y="132" width="20" height="14" rx="3" fill="#14b8a6"/>
+    <circle cx="178" cy="168" r="44" fill="#0f172a" stroke="url(#accent)" stroke-width="8"/>
+    <path d="M178 140 V168 L198 180" fill="none" stroke="#f8fafc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M206 96 a14 14 0 0 1 14 14 v12 l6 8 h-40 l6 -8 v-12 a14 14 0 0 1 14 -14 z" fill="#fbbf24"/>
+  </g>
+  <text x="300" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#f8fafc">booking-autopilot</text>
+  <text x="302" y="200" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Slots, bookings, reminders, and waitlist fill on your own calendar.</text>
+  <rect x="302" y="226" width="560" height="4" rx="2" fill="url(#accent)"/>
+  <text x="302" y="268" font-family="Consolas, Menlo, monospace" font-size="20" fill="#94a3b8">rules | slots | hold | book | remind | reschedule | waitlist | audit</text>
+</svg>

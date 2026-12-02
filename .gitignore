@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Test and tooling caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+
+# Secrets and tokens (never commit these)
+*token*.json
+client_secret*.json
+credentials.json
+secrets.yaml
+
+# Generated state (customer data lives here, keep it out of git)
+.booking-autopilot/

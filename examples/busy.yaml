@@ -1,0 +1,5 @@
+# Local busy periods. Naive times are in business.timezone.
+busy:
+  - start: 2026-12-10T15:00
+    end: 2026-12-10T16:30
+    note: Dentist

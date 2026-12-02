@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint with ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Run tests
+        run: pytest
+
+      - name: CLI smoke test (offline, dry run)
+        run: |
+          cd "$(mktemp -d)"
+          export N="--now 2026-12-07T08:00:00Z"
+          booking-autopilot init
+          booking-autopilot $N sync
+          booking-autopilot $N slots assessment --days 2 --limit 5
+          booking-autopilot $N book assessment 2026-12-08T10:00 --name "Test Customer" --email test@example.com
+          booking-autopilot $N waitlist add assessment --name "Wait Lister" --email wait@example.com
+          booking-autopilot $N cancel BK-00001 --reason smoke-test
+          booking-autopilot $N pipeline
+          booking-autopilot $N audit --limit 20
+
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check for em and en dashes
+        run: python scripts/check_dashes.py
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Lint markdown
+        run: npx --yes markdownlint-cli2 "**/*.md" "#node_modules"
